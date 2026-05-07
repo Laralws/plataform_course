@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-gold: #d4af37;
+  --color-gold-light: #f9d423;
+  --color-dark-blue: #0c1b48;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0c1b48] text-white font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.05] backdrop-blur-[20px] border border-white/20;
+  }
+
+  .light-mode .glass {
+    @apply bg-white border-slate-200 shadow-sm text-slate-900;
+  }
+
+  .light-mode .sidebar-item {
+    @apply text-slate-700 hover:text-gold hover:bg-gold/5;
+  }
+
+  .light-mode aside {
+    @apply bg-slate-50 border-slate-200;
+  }
+
+  .light-mode .gold-text-gradient {
+    @apply text-gold bg-none font-bold;
+  }
+
+  .light-mode p, .light-mode span:not(.gold-text-gradient) {
+     @apply text-slate-800;
+  }
+
+  .light-mode .text-gray-500, .light-mode .text-gray-600 {
+     @apply text-slate-600 font-medium;
+  }
+
+  .light-mode h1, .light-mode h2, .light-mode h3, .light-mode .text-white {
+     @apply text-slate-950 font-bold;
+  }
+
+  .light-mode .bg-white\/5 {
+     @apply bg-slate-200/50;
+  }
+
+  .light-mode .border-white\/10, .light-mode .border-white\/5 {
+     @apply border-slate-300/50;
+  }
+  
+  .sidebar-item {
+    @apply flex items-center px-8 py-3 mb-2 transition-all relative rounded-xl mx-4;
+  }
+  
+  .gold-gradient {
+    @apply bg-gradient-to-br from-[#d4af37] to-[#f9d423];
+  }
+  
+  .gold-text-gradient {
+    @apply bg-gradient-to-br from-[#d4af37] to-[#f9d423] bg-clip-text text-transparent;
+  }
+  
+  .gold-border {
+    @apply border border-gold/30;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
